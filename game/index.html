@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Chain — the chain-letter word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">ECHO CHAIN</div>
+    <div class="hud-stat">SCORE <b id="score">0</b></div>
+    <div class="hud-stat">BEST <b id="best">0</b></div>
+    <div class="hud-stat">TIME <b id="time">60</b></div>
+    <div id="timerbar" aria-hidden="true"><i id="timerfill"></i></div>
+    <div class="hud-stat">STRIKES <b id="strikes">···</b></div>
+  </header>
+
+  <main>
+    <section id="screen-title" class="screen">
+      <h1>ECHO CHAIN</h1>
+      <p class="tagline">Every word echoes the last one — and it has to fit the clue.</p>
+      <div class="rules">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>The seed word</b> starts the chain. Your word must start with its <b>last letter</b>.</li>
+          <li><b>It must fit the category</b> on screen — FRUIT, ANIMAL, FOOD and more.</li>
+          <li>Every word scores <b>2 points a letter</b> (+5 for 8+ letters) and adds <b>+3 seconds</b>.</li>
+          <li>Every 4 words the <b>category shifts</b> and a fresh seed word is dealt.</li>
+          <li>Stuck? Press <b>S</b> to swap the seed (2 per round). Three wrong words end the round.</li>
+        </ol>
+        <p class="twist">the last letter of your word is the next clue — so you are always
+        hunting a word that starts where the last one ended, inside a category that keeps moving.</p>
+      </div>
+      <p class="controls">CONTROLS — type a word + <b>Enter</b> (or click ECHO IT) · <b>S</b> swap seed ·
+      <b>P</b> pause · <b>Space</b> start</p>
+      <button id="btn-start" class="big-btn">START — press Space</button>
+      <p class="best-line">Best score: <b id="title-best">0</b></p>
+      <p class="fine">An original word game: its own idea, words and look — no borrowed game, art or names.</p>
+    </section>
+
+    <section id="screen-play" class="screen" hidden>
+      <div id="category-banner">CATEGORY: <b id="category">FRUIT</b>
+        <span id="shift-note">words to shift <b id="shift-dots">○○○○</b></span>
+      </div>
+      <div id="seed-line">Seed word: <b id="seed">APPLE</b></div>
+      <div id="required">Next word must start with
+        <span id="required-letter">E</span>
+      </div>
+      <div id="chain" aria-label="The word chain so far"></div>
+      <div id="feedback" class="feedback feedback-info" role="status"></div>
+      <div id="hint" class="hint" hidden></div>
+      <div id="controls-row">
+        <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+          spellcheck="false" maxlength="20" placeholder="Type your word…" aria-label="Your word">
+        <button id="btn-submit" class="big-btn">ECHO IT (Enter)</button>
+        <button id="btn-swap" class="small-btn">SWAP SEED (S) · <span id="swaps">2</span> left</button>
+        <button id="btn-pause" class="small-btn">PAUSE (P)</button>
+      </div>
+    </section>
+
+    <section id="screen-paused" class="screen" hidden>
+      <h1>PAUSED</h1>
+      <p class="tagline">The clock is waiting. Take a breath.</p>
+      <button id="btn-resume" class="big-btn">RESUME (P)</button>
+    </section>
+
+    <section id="screen-over" class="screen" hidden>
+      <h1 id="over-title">TIME'S UP!</h1>
+      <p class="tagline">The chain is done — here is how it echoed.</p>
+      <div class="over-stats">
+        <div>SCORE <b id="over-score">0</b></div>
+        <div>WORDS <b id="over-words">0</b></div>
+        <div>BEST <b id="over-best">0</b></div>
+      </div>
+      <p id="over-new-best" class="new-best" hidden>NEW BEST SCORE!</p>
+      <div id="over-chain" aria-label="The full word chain"></div>
+      <button id="btn-again" class="big-btn">PLAY AGAIN — press Space</button>
+    </section>
+  </main>
+
+  <footer>ECHO CHAIN — type the word, echo the letter, fit the category.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
